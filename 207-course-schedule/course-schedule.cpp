@@ -1,24 +1,6 @@
 class Solution {
 public:
 
-    bool dfs(vector<vector<int>> &adj,vector<bool> &vis,int node,vector<bool> &pathvis){
-       
-       vis[node]=true;
-       pathvis[node]=true;
-
-       for(int i:adj[node]){
-
-        if(!vis[i]){
-            if(dfs(adj,vis,i,pathvis)==false) return false;
-        }
-        else if(pathvis[i]){
-            return false;
-        }
-       }
-       pathvis[node]=false;
-       return true;
-       
-    }
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         
         vector<vector<int>> adj(numCourses+1);
@@ -30,16 +12,39 @@ public:
             adj[u].push_back(v);
         }
 
-        vector<bool> vis(numCourses+1,false);
-        vector<bool> pathvis(numCourses+1,false);
+        vector<int> indegree(numCourses+1,0);
 
         for(int i=0;i<numCourses;i++){
+            for(int it:adj[i]){
+                indegree[it]++;
+            }
+        }
 
-            if(!vis[i]){
-                if(dfs(adj,vis,i,pathvis)==false) return false;
+        queue<int> q;
+
+        for(int i=0;i<numCourses;i++){
+            if(indegree[i]==0){
+                q.push(i);
+            }
+        }
+
+        int cnt=0;
+
+        while(!q.empty()){
+
+            int node=q.front();
+            q.pop();
+            cnt++;
+
+
+            for(int i:adj[node]){
+
+                indegree[i]--;
+                if(indegree[i]==0) q.push(i);
             }
         }
         
-        return true;
+
+        return cnt==numCourses?true:false;
     }
 };
