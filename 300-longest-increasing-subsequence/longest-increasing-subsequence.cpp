@@ -6,20 +6,22 @@ public:
     int lengthOfLIS(vector<int>& nums) {
  
         int n=nums.size();
-        vector<int> dp(n,1);
+        vector<int> temp;
+        temp.push_back(nums[0]);
+        int len=1;
 
-        int maxi=1;
-
-        for(int ind=0;ind<n;ind++){
-            for(int prev_ind=0;prev_ind<ind;prev_ind++){
-                if(nums[prev_ind]<nums[ind]){
-                   dp[ind]=max(dp[ind],1+dp[prev_ind]);
-                }
+        for(int i=1;i<nums.size();i++){
+            if(nums[i]>temp.back()){
+                temp.push_back(nums[i]);
+                len++;
             }
-            maxi=max(maxi,dp[ind]);
+            else{
+                int ind=lower_bound(temp.begin(),temp.end(),nums[i])-temp.begin();
+                temp[ind]=nums[i];
+            }
         }
 
-        return maxi;
+        return len;
         
     }
 };
