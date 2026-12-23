@@ -4,22 +4,19 @@ public:
     int solve(int i,int j,vector<vector<int>> &grid,int m,int n,vector<vector<int>>& dp){
        
 
-       if(dp[i][j]!=-1) return dp[i][j];
+       
         
         if(i==m-1 && j==n-1){
-            return dp[i][j]=grid[i][j];
+            return grid[i][j];
         }
 
-        if(i==m-1){
-            return dp[i][j]=grid[i][j]+solve(i,j+1,grid,m,n,dp);
-        }
-
-        if(j==n-1){
-            return dp[i][j]=grid[i][j]+solve(i+1,j,grid,m,n,dp);
+        if(i>=m || j>=n){
+            return INT_MAX;
         }
         
+        if(dp[i][j]!=-1) return dp[i][j];
 
-        return dp[i][j]=min(grid[i][j]+solve(i+1,j,grid,m,n,dp),grid[i][j]+solve(i,j+1,grid,m,n,dp));
+        return dp[i][j]=grid[i][j]+min(solve(i+1,j,grid,m,n,dp),solve(i,j+1,grid,m,n,dp));
         
 
 
