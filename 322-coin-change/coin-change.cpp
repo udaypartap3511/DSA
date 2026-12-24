@@ -1,41 +1,40 @@
 class Solution {
 public:
-    int coinChange(vector<int>& coins, int amount) {
+    int solve(int i,vector<int> &coins,int amount,vector<vector<int>>& dp){
 
+        if(i==coins.size()-1){
+           if(amount%coins[i]==0) return amount/coins[i];
+           else{
+            return 1e9;
+           }
+        }
+
+        if(amount==0){
+            return 0;
+        }
+
+        if(dp[i][amount]!=-1) return dp[i][amount];
+        
+        int take=INT_MAX;
+        int nottake=solve(i+1,coins,amount,dp);
+        if(coins[i]<=amount){
+            take=1+solve(i,coins,amount-coins[i],dp);
+        }
+       
+           return dp[i][amount]=min(take,nottake);
+    }
+    int coinChange(vector<int>& coins, int amount) {
+        
         int n=coins.size();
 
-        vector<vector<int>> dp(n+1,vector<int>(amount+1,0));
+        vector<vector<int>> dp(n,vector<int>(amount+1,-1));
 
-        for(int j=0;j<=amount;j++){
-            dp[0][j]=INT_MAX-1;
-        }
-        for(int i=1;i<=n;i++){
-            dp[i][0]=0;
-        }
-        
-        for(int j=1;j<=amount;j++){
-            if(j%coins[0]==0) dp[1][j]=j/coins[0];
-            else{
-                dp[1][j]=INT_MAX-1;
-            }
-        }
+        int ans=solve(0,coins,amount,dp);
 
-        for(int i=2;i<=n;i++){
-            for(int j=1;j<=amount;j++){
-                if(j>=coins[i-1]){
-                    dp[i][j]=min(1+dp[i][j-coins[i-1]],dp[i-1][j]);
-                }
-                else{
-                    dp[i][j]=dp[i-1][j];
-                }
-            }
-        }
-
-        if(dp[n][amount]==INT_MAX-1){
+        if(ans==1e9)
+        {
             return -1;
         }
-
-        return dp[n][amount];
-
+        return ans;
     }
 };
