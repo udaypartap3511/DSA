@@ -1,35 +1,48 @@
 class Solution {
 public:
-    int t[301];
-    bool solve(int ind,unordered_set<string> & st,string s){
-        int n=s.length();
-        if(ind==n){
-            return t[ind]=true;
+    bool binary(string s,vector<string> &wordDict){
+        int l=0;
+        int r=wordDict.size()-1;
+
+        while(l<=r){
+            int mid=(l+r)/2;
+
+            if(wordDict[mid]==s){
+                return true;
+            }
+            else if(s<wordDict[mid]){
+                r=mid-1;
+            }
+            else{
+                l=mid+1;
+            }
         }
-        if(t[ind]!=-1){
-            return t[ind];
+        return false;
+    }
+    bool solve(int n,string s,vector<string> &wordDict,vector<int> &dp){
+        if(n==0){
+            return true;
         }
         
-        for(int len=1;len<=n;len++){
-            string temp=s.substr(ind,len);
-            if(st.find(temp)!=st.end() && solve(ind+len,st,s)){
-                return t[ind]=true;
+        if(dp[n]!=-1) return dp[n];
+
+        for(int k=1;k<=n;k++){
+            if(binary(s.substr(0,k),wordDict)){
+                if(solve(n-k,s.substr(k,n-k),wordDict,dp))
+                return dp[k]=true;
             }
         }
 
-        return t[ind]=false;
+        return dp[n]=false;
     }
     bool wordBreak(string s, vector<string>& wordDict) {
         
-        memset(t,-1,sizeof(t));
-        unordered_set<string> st;
+        int n=s.length();
 
-        for(auto i:wordDict){
-            st.insert(i);
-        }
+        vector<int> dp(n+1,-1);
 
-        if(solve(0,st,s))return true;
+        sort(wordDict.begin(),wordDict.end());
 
-        return false;
+        return solve(n,s,wordDict,dp);
     }
 };
