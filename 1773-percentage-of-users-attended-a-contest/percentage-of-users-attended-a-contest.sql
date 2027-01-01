@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select a.contest_id,round(count(a.contest_id)/(select count(*) from users) *100,2) as percentage from register a  group by a.contest_id order by percentage desc,a.contest_id;
