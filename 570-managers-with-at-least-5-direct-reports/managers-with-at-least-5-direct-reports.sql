@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select name from (select b.name,count(a.managerid) as a_count from employee a join employee b on a.managerid=b.id group by a.managerid,b.name) as sub where sub.a_count>=5;
